@@ -2,6 +2,7 @@ package vistas;
 
 import controladores.ControladorCuenta;
 import controladores.ControladorEstacion;
+import controladores.ControladorRecarga;
 import controladores.ControladorReporte;
 import controladores.ControladorViajes;
 import excepciones.*;
@@ -114,6 +115,7 @@ public class Swing {
     private CampoTexto txtCoordEstacionNueva;
     private CampoTexto txtCapacidadEstacionNueva;
     private JPanel listaEstacionesAdmin;
+    private JLabel lblResumenRecarga;
     private BannerEstado bannerEstacionAdmin;
 
     private CampoTexto txtDniReporteUsuario;
@@ -340,7 +342,7 @@ public class Swing {
         JPanel topPillsAdmin = new JPanel(new BorderLayout());
         topPillsAdmin.setOpaque(false);
         topPillsAdmin.add(Tema.crearPastilla("GESTIÓN Y AUDITORÍA", Tema.ADMIN_TINTE, Tema.ADMIN_HOVER), BorderLayout.WEST);
-        JLabel lblOpsAdmin = new JLabel("4 OPERACIONES");
+        JLabel lblOpsAdmin = new JLabel("5 OPERACIONES");
         lblOpsAdmin.setFont(Tema.FUENTE_MONO_CHICA);
         lblOpsAdmin.setForeground(Tema.TEXTO_TERCIARIO);
         topPillsAdmin.add(lblOpsAdmin, BorderLayout.EAST);
@@ -355,13 +357,14 @@ public class Swing {
         descAdmin.setForeground(Tema.TEXTO_SECUNDARIO);
         descAdmin.setAlignmentX(Component.LEFT_ALIGNMENT);
 
-        TarjetaPanel cajaPuntosAdmin = new TarjetaPanel(new GridLayout(2, 2, 12, 8))
+        TarjetaPanel cajaPuntosAdmin = new TarjetaPanel(new GridLayout(3, 2, 12, 8))
                 .configurarEstilo(Tema.FONDO_LIENZO, Tema.BORDE_SUTIL, null, false);
         cajaPuntosAdmin.setBorder(new EmptyBorder(14, 16, 14, 16));
         cajaPuntosAdmin.add(crearItemChecklist("✓ Búsqueda integral por DNI"));
         cajaPuntosAdmin.add(crearItemChecklist("✓ Alta de estaciones y capacidad"));
         cajaPuntosAdmin.add(crearItemChecklist("✓ Reporte de viajes por usuario"));
         cajaPuntosAdmin.add(crearItemChecklist("✓ Reporte de uso por estación"));
+        cajaPuntosAdmin.add(crearItemChecklist("✓ Recarga de flota eléctrica"));
 
         topPillsAdmin.setAlignmentX(Component.LEFT_ALIGNMENT);
         cajaPuntosAdmin.setAlignmentX(Component.LEFT_ALIGNMENT);
@@ -1859,6 +1862,10 @@ public class Swing {
         navList.add(crearItemNavAdmin("REP_USUARIO", "03", "Viajes de un usuario"));
         navList.add(Box.createVerticalStrut(4));
         navList.add(crearItemNavAdmin("REP_ESTACION", "04", "Uso de una estación"));
+        navList.add(Box.createVerticalStrut(14));
+        navList.add(crearTituloSeccionSidebar("FLOTA ELÉCTRICA"));
+        navList.add(Box.createVerticalStrut(6));
+        navList.add(crearItemNavAdmin("RECARGA", "05", "Recargar vehículos"));
 
         topSidebar.add(brandRow);
         topSidebar.add(Box.createVerticalStrut(22));
@@ -1883,6 +1890,7 @@ public class Swing {
         adminContentPanel.add(crearVistaAdminRegistrarEstacion(), "ESTACION");
         adminContentPanel.add(crearVistaAdminReporteUsuario(), "REP_USUARIO");
         adminContentPanel.add(crearVistaAdminReporteEstacion(), "REP_ESTACION");
+        adminContentPanel.add(crearVistaAdminRecargaFlota(), "RECARGA");
 
         shell.add(sidebar, BorderLayout.WEST);
         shell.add(adminContentPanel, BorderLayout.CENTER);
@@ -2544,6 +2552,8 @@ public class Swing {
             ejecutarReporteViajesUsuario();
         } else if ("REP_ESTACION".equals(subvista)) {
             refrescarReporteUsoEstacion(codigoEstacionReporteSeleccionada);
+        } else if ("RECARGA".equals(subvista)) {
+            refrescarResumenRecarga();
         }
 
         rootLayout.show(rootPanel, "ADMIN");
@@ -2604,6 +2614,69 @@ public class Swing {
         if (txtDniDevolucion != null) txtDniDevolucion.setText(dni);
         if (txtDniSaldo != null) txtDniSaldo.setText(dni);
         if (txtDniPlan != null) txtDniPlan.setText(dni);
+    }
+
+    // =========================================================================
+    // VISTA ADMIN 5: RECARGA DE FLOTA ELÉCTRICA (mejora)
+    // =========================================================================
+    private JPanel crearVistaAdminRecargaFlota() {
+        JPanel vista = new JPanel(new BorderLayout(0, 16));
+        vista.setOpaque(false);
+
+        JPanel cabecera = crearCabeceraVista(
+                "FLOTA ELÉCTRICA · MANTENIMIENTO",
+                "Recargar vehículos eléctricos",
+                "Monitoreá la batería de bicicletas y monopatines eléctricos y recargá los que quedaron con batería baja.",
+                Tema.ADMIN_ACENTO
+        );
+
+        TarjetaPanel card = new TarjetaPanel(new BorderLayout(0, 14));
+        card.setBorder(new EmptyBorder(22, 24, 22, 24));
+
+        lblResumenRecarga = new JLabel(" ");
+        lblResumenRecarga.setFont(Tema.FUENTE_TITULO_2);
+        lblResumenRecarga.setForeground(Tema.TEXTO_PRINCIPAL);
+
+        JLabel detalle = new JLabel("<html>El panel lista la flota eléctrica ordenada por batería. Desde ahí podés recargar al 100% "
+                + "un vehículo con batería baja o simular un viaje para ver cómo se descarga.</html>");
+        detalle.setFont(Tema.FUENTE_SUBTITULO);
+        detalle.setForeground(Tema.TEXTO_SECUNDARIO);
+
+        BotonModerna btnAbrir = BotonModerna.primarioPizarra("Abrir panel de recarga (Enter)");
+        btnAbrir.addActionListener(e -> abrirPanelRecarga());
+        adminDefaultButtons.put("RECARGA", btnAbrir);
+
+        card.add(lblResumenRecarga, BorderLayout.NORTH);
+        card.add(detalle, BorderLayout.CENTER);
+        card.add(btnAbrir, BorderLayout.SOUTH);
+
+        JPanel contenedor = new JPanel(new BorderLayout());
+        contenedor.setOpaque(false);
+        contenedor.add(card, BorderLayout.NORTH);
+
+        vista.add(cabecera, BorderLayout.NORTH);
+        vista.add(contenedor, BorderLayout.CENTER);
+        return vista;
+    }
+
+    private void refrescarResumenRecarga() {
+        ControladorRecarga ctrlRecarga = menuAdmin.getControladorRecarga();
+        if (ctrlRecarga == null || lblResumenRecarga == null) {
+            return;
+        }
+        int total = ctrlRecarga.listarFlotaElectrica(false).size();
+        int bajas = ctrlRecarga.listarFlotaElectrica(true).size();
+        lblResumenRecarga.setText(total + " vehículos eléctricos · " + bajas + " con batería baja");
+    }
+
+    private void abrirPanelRecarga() {
+        ControladorRecarga ctrlRecarga = menuAdmin.getControladorRecarga();
+        if (ctrlRecarga == null) {
+            JOptionPane.showMessageDialog(frame, "El controlador de recarga no está inicializado.");
+            return;
+        }
+        new VentanaRecargaFlota(frame, ctrlRecarga).setVisible(true);
+        refrescarResumenRecarga();
     }
 
     private JPanel crearCabeceraVista(String overline, String titulo, String subtitulo, Color colorOverline) {
