@@ -32,6 +32,7 @@ public class Swing {
     private JButton reporteUsuariosButton;
     private JButton botonReporteViajes;
     private JButton botonReporteEstacion;
+    private JButton botonRecargarFlota;
 
     private MenuUsuario menuUsuario;
     private MenuAdmin menuAdmin;
@@ -130,6 +131,17 @@ public class Swing {
             @Override
             public void actionPerformed(ActionEvent e) {
                 menuAdmin.verReporteViajesPorUsuario();
+            }
+        });
+        botonRecargarFlota.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                if (menuAdmin.getControladorRecarga() != null) {
+                    Window owner = SwingUtilities.getWindowAncestor(Main);
+                    new VentanaRecargaFlota(owner, menuAdmin.getControladorRecarga()).setVisible(true);
+                } else {
+                    JOptionPane.showMessageDialog(null, "El controlador de recarga no está inicializado.");
+                }
             }
         });
     }

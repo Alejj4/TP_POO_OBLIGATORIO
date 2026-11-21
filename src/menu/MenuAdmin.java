@@ -2,6 +2,7 @@ package menu;
 
 import controladores.ControladorCuenta;
 import controladores.ControladorEstacion;
+import controladores.ControladorRecarga;
 import controladores.ControladorReporte;
 import excepciones.EstacionNoEncontradaException;
 import excepciones.UsuarioNoEncontradoException;
@@ -17,11 +18,18 @@ public class MenuAdmin extends Menu{
     private ControladorCuenta controladorCuenta;
     private ControladorEstacion controladorEstacion;
     private ControladorReporte controladorReporte;
+    private ControladorRecarga controladorRecarga;
 
-    public MenuAdmin(ControladorCuenta controladorCuenta, ControladorEstacion controladorEstacion, ControladorReporte controladorReporte) {
+    public MenuAdmin(ControladorCuenta controladorCuenta, ControladorEstacion controladorEstacion,
+                     ControladorReporte controladorReporte, ControladorRecarga controladorRecarga) {
         this.controladorCuenta = controladorCuenta;
         this.controladorEstacion = controladorEstacion;
         this.controladorReporte = controladorReporte;
+        this.controladorRecarga = controladorRecarga;
+    }
+
+    public ControladorRecarga getControladorRecarga() {
+        return controladorRecarga;
     }
     // hay que hacer la logica para que aparezca en pantalla el tema de los reportes
 

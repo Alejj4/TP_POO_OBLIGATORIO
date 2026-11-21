@@ -386,9 +386,24 @@
                   <toolTipText value="Uso de cada estación"/>
                 </properties>
               </component>
-              <component id="p0002" class="javax.swing.JSeparator">
+              <component id="a0005" class="javax.swing.JButton" binding="botonRecargarFlota">
                 <constraints>
                   <grid row="5" column="0" row-span="1" col-span="2" vsize-policy="0" hsize-policy="3" anchor="0" fill="1" indent="0" use-parent-layout="false"/>
+                  <gridbag top="8" left="50" bottom="5" right="50" weightx="1.0" weighty="0.0" ipady="10"/>
+                </constraints>
+                <properties>
+                  <background color="-16734594"/>
+                  <borderPainted value="false"/>
+                  <focusPainted value="false"/>
+                  <font name="Segoe UI" size="14" style="1"/>
+                  <foreground color="-1"/>
+                  <text value="Recargar vehículos eléctricos"/>
+                  <toolTipText value="Monitorear batería baja y recargar vehículos eléctricos"/>
+                </properties>
+              </component>
+              <component id="p0002" class="javax.swing.JSeparator">
+                <constraints>
+                  <grid row="6" column="0" row-span="1" col-span="2" vsize-policy="0" hsize-policy="3" anchor="0" fill="1" indent="0" use-parent-layout="false"/>
                   <gridbag top="10" left="50" bottom="6" right="50" weightx="1.0" weighty="0.0"/>
                 </constraints>
                 <properties>
@@ -397,7 +412,7 @@
               </component>
               <component id="a0004" class="javax.swing.JButton" binding="botonVolverAdmin">
                 <constraints>
-                  <grid row="6" column="0" row-span="1" col-span="2" vsize-policy="0" hsize-policy="3" anchor="0" fill="1" indent="0" use-parent-layout="false"/>
+                  <grid row="7" column="0" row-span="1" col-span="2" vsize-policy="0" hsize-policy="3" anchor="0" fill="1" indent="0" use-parent-layout="false"/>
                   <gridbag top="14" left="50" bottom="5" right="50" weightx="1.0" weighty="0.0" ipady="10"/>
                 </constraints>
                 <properties>
