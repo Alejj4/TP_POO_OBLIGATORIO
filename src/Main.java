@@ -1,5 +1,6 @@
 import controladores.ControladorCuenta;
 import controladores.ControladorEstacion;
+import controladores.ControladorRecarga;
 import controladores.ControladorReporte;
 import controladores.ControladorViajes;
 import menu.MenuAdmin;
@@ -18,9 +19,10 @@ public class Main {
         ControladorViajes controladorViajes = new ControladorViajes(repositorio);
         ControladorEstacion controladorEstacion = new ControladorEstacion(repositorio);
         ControladorReporte controladorReporte = new ControladorReporte(repositorio);
+        ControladorRecarga controladorRecarga = new ControladorRecarga(repositorio);
 
         MenuUsuario menuUsuario = new MenuUsuario(controladorCuenta, controladorViajes);
-        MenuAdmin menuAdmin = new MenuAdmin(controladorCuenta, controladorEstacion, controladorReporte);
+        MenuAdmin menuAdmin = new MenuAdmin(controladorCuenta, controladorEstacion, controladorReporte, controladorRecarga);
 
         new Swing(menuUsuario, menuAdmin).iniciar();
     }

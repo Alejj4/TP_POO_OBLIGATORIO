@@ -2,23 +2,14 @@ package vehiculos;
 
 import java.time.LocalDate;
 
-public class BicicletaElectrica extends Vehiculo {
-    private int nivelBateria;
-    private double autonomia;
+public class BicicletaElectrica extends VehiculoElectrico {
 
     public BicicletaElectrica(String codigo, LocalDate fechaAlta, double autonomia) {
-        super(codigo, fechaAlta);
-        this.autonomia = autonomia;
-        this.nivelBateria = 100;
+        super(codigo, fechaAlta, autonomia);
     }
 
     @Override
-    public boolean estaDisponible() {
-        return super.estaDisponible() && this.nivelBateria >= 15;
-    }
-
-  @Override
-   public double calcularCosto(int minutos) {
+    public double calcularCosto(int minutos) {
         if (minutos <= 2) {
             return 0;
         }
@@ -30,26 +21,10 @@ public class BicicletaElectrica extends Vehiculo {
         }
         int minutosExcedentes = minutos - 120;
         return 300 + (45 * 120) + (45 * 1.5 * minutosExcedentes);
-  }
+    }
+
     @Override
-    public void registrarUso(int minutos) {
-        nivelBateria -= (int) (0.5 * minutos);
-        if (nivelBateria < 0) {
-            nivelBateria = 0;
-        }
-
-        if (nivelBateria < 15) {
-            cambiarEstado(Estado.BATERIA_BAJA);
-        } else {
-            cambiarEstado(Estado.DISPONIBLE);
-        }
-    }
-
-    public int getbateria(){
-        return this.nivelBateria;
-    }
-
-    public void setbateria(int bateria){
-        this.nivelBateria=bateria;
+    public String getTipoNombre() {
+        return "Bicicleta Eléctrica";
     }
 }

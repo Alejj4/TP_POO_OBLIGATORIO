@@ -2,20 +2,12 @@ package vehiculos;
 
 import java.time.LocalDate;
 
-public class MonopatinElectrico extends Vehiculo {
-    private int nivelBateria;
-    private double autonomia;
+public class MonopatinElectrico extends VehiculoElectrico {
     private double velocidadMaxima;
 
     public MonopatinElectrico(String codigo, LocalDate fechaAlta, double velocidadMax) {
-        super(codigo, fechaAlta);
+        super(codigo, fechaAlta, 25.0);
         this.velocidadMaxima = velocidadMax;
-        this.nivelBateria = 100;
-    }
-
-    @Override
-    public boolean estaDisponible() {
-        return super.estaDisponible() && this.nivelBateria >= 15;
     }
 
     @Override
@@ -33,27 +25,12 @@ public class MonopatinElectrico extends Vehiculo {
         return 300 + (50 * 120) + (50 * 1.5 * minutosExcedentes);
     }
 
+    public double getVelocidadMaxima() {
+        return velocidadMaxima;
+    }
+
     @Override
-    public void registrarUso(int minutos) {
-        nivelBateria -= (int) (0.5 * minutos);
-        if (nivelBateria < 0) {
-            nivelBateria = 0;
-        }
-
-        if (nivelBateria < 15) {
-            cambiarEstado(Estado.BATERIA_BAJA);
-        } else {
-            cambiarEstado(Estado.DISPONIBLE);
-        }
+    public String getTipoNombre() {
+        return "Monopatín Eléctrico";
     }
-
-    public int getbateria(){
-        return this.nivelBateria;
-    }
-
-    public void setbateria(int bateria){
-         this.nivelBateria=bateria;
-    }
-
-
 }
