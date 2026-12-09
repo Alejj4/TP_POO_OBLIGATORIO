@@ -14,12 +14,7 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.util.List;
 
-/**
- * Panel del administrador para recargar la flota eléctrica.
- * El diseño está en VentanaRecargaFlota.form (IntelliJ UI Designer): los componentes
- * se crean desde el .form y acá solo se conectan los eventos con el ControladorRecarga.
- * La ventana no tiene reglas de negocio: muestra datos y delega cada acción en el controlador.
- */
+
 public class VentanaRecargaFlota extends JDialog {
 
     private static final Color OSCURO = new Color(0x1B, 0x26, 0x3B);
@@ -197,7 +192,6 @@ public class VentanaRecargaFlota extends JDialog {
         }
     }
 
-    /** Pinta el estado en rojo, verde o ámbar. */
     private static class EstadoRenderer extends DefaultTableCellRenderer {
         @Override
         public Component getTableCellRendererComponent(JTable table, Object value, boolean isSelected,

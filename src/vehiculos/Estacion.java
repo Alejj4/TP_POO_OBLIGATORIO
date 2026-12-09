@@ -9,19 +9,19 @@ public class Estacion {
     private String direccion;
     private String coordenadas;
     private int capacidadMaxima;
-    private int puntosCargaElectrica;
+    private boolean tieneCargador;
     private List<Vehiculo> vehiculosEstacionados;
 
     public Estacion(String codigo, String direccion, String coordenadas, int capacidadMaxima) {
-        this(codigo, direccion, coordenadas, capacidadMaxima, Math.max(1, capacidadMaxima / 2));
+        this(codigo, direccion, coordenadas, capacidadMaxima, true);
     }
 
-    public Estacion(String codigo, String direccion, String coordenadas, int capacidadMaxima, int puntosCargaElectrica) {
+    public Estacion(String codigo, String direccion, String coordenadas, int capacidadMaxima, boolean tieneCargador) {
         this.codigo = codigo;
         this.direccion = direccion;
         this.coordenadas = coordenadas;
         this.capacidadMaxima = capacidadMaxima;
-        this.puntosCargaElectrica = Math.max(0, Math.min(capacidadMaxima, puntosCargaElectrica));
+        this.tieneCargador = tieneCargador;
         this.vehiculosEstacionados = new ArrayList<>();
     }
 
@@ -70,21 +70,11 @@ public class Estacion {
     }
 
     public String contenidoArchivo() {
-        return codigo + ";" + direccion + ";" + coordenadas + ";" + capacidadMaxima + ";" + puntosCargaElectrica;
+        return codigo + ";" + direccion + ";" + coordenadas + ";" + capacidadMaxima + ";" + tieneCargador;
     }
 
-    public boolean tienePuntosCarga() {
-        return puntosCargaElectrica > 0;
-    }
-
-    public List<VehiculoElectrico> getVehiculosElectricos() {
-        List<VehiculoElectrico> electricos = new ArrayList<>();
-        for (Vehiculo v : vehiculosEstacionados) {
-            if (v instanceof VehiculoElectrico) {
-                electricos.add((VehiculoElectrico) v);
-            }
-        }
-        return electricos;
+    public boolean tieneCargador() {
+        return tieneCargador;
     }
 
     public String getCodigo() {

@@ -82,7 +82,7 @@
                     if (linea.isBlank()) continue;
                     String[] p = linea.split(";");
                     if (p.length >= 5) {
-                        this.estaciones.add(new Estacion(p[0], p[1], p[2], Integer.parseInt(p[3]), Integer.parseInt(p[4])));
+                        this.estaciones.add(new Estacion(p[0], p[1], p[2], Integer.parseInt(p[3]), Boolean.parseBoolean(p[4])));
                     } else {
                         this.estaciones.add(new Estacion(p[0], p[1], p[2], Integer.parseInt(p[3])));
                     }
@@ -187,10 +187,6 @@
                 if (codigo.equalsIgnoreCase(v.getCodigo())) {
                     return v;
                 }
-            }
-            for (Estacion est : estaciones) {
-                Vehiculo v = est.buscarVehiculo(codigo);
-                if (v != null) return v;
             }
             return null;
         }

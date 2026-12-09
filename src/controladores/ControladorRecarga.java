@@ -7,10 +7,6 @@ import vehiculos.*;
 
 import java.util.*;
 
-/**
- * Controlador GRASP encargado de coordinar la gestión y recarga
- * de la flota de vehículos eléctricos.
- */
 public class ControladorRecarga {
 
     public static final int MINUTOS_USO_SIMULADO = 90;
@@ -22,22 +18,20 @@ public class ControladorRecarga {
     }
 
     /**
-     * Obtiene todos los vehículos eléctricos registrados en la red
-     * ordenados de menor a mayor nivel de batería con Comparator.
+      Devuelve la flota eléctrica ordenada de menor a mayor batería con Comparator.
+      Si soloBateriaBaja es true, deja solo los vehículos que necesitan recarga
      */
-    public List<VehiculoElectrico> listarFlotaElectricaOrdenadaPorBateria() {
-        Set<VehiculoElectrico> conjunto = new LinkedHashSet<>();
-
+    public List<VehiculoElectrico> listarFlotaElectrica(boolean soloBateriaBaja) {
+        List<VehiculoElectrico> lista = new ArrayList<>();
         for (Vehiculo v : repositorio.getVehiculos()) {
             if (v instanceof VehiculoElectrico) {
-                conjunto.add((VehiculoElectrico) v);
+                VehiculoElectrico ve = (VehiculoElectrico) v;
+                if (!soloBateriaBaja || ve.necesitaRecarga()) {
+                    lista.add(ve);
+                }
             }
         }
-        for (Estacion estacion : repositorio.getEstaciones()) {
-            conjunto.addAll(estacion.getVehiculosElectricos());
-        }
 
-        List<VehiculoElectrico> lista = new ArrayList<>(conjunto);
         lista.sort(new Comparator<VehiculoElectrico>() {
             @Override
             public int compare(VehiculoElectrico ve1, VehiculoElectrico ve2) {
@@ -47,40 +41,21 @@ public class ControladorRecarga {
         return lista;
     }
 
-    /**
-     * Devuelve la flota eléctrica ordenada por batería. Si soloBateriaBaja es true,
-     * deja solo los vehículos que necesitan recarga (el filtro es regla de negocio,
-     * por eso lo resuelve el controlador y no la ventana).
-     */
-    public List<VehiculoElectrico> listarFlotaElectrica(boolean soloBateriaBaja) {
-        List<VehiculoElectrico> ordenada = listarFlotaElectricaOrdenadaPorBateria();
-        if (!soloBateriaBaja) {
-            return ordenada;
-        }
-        List<VehiculoElectrico> filtrada = new ArrayList<>();
-        for (VehiculoElectrico ve : ordenada) {
-            if (ve.necesitaRecarga()) {
-                filtrada.add(ve);
-            }
-        }
-        return filtrada;
-    }
-
     public Estacion obtenerEstacionDeVehiculo(Vehiculo vehiculo) {
         return repositorio.buscarEstacionDeVehiculo(vehiculo);
     }
 
     /**
-     * Realiza una recarga completa (al 100%) sobre un vehículo eléctrico
-     * y devuelve el nivel de batería que tenía antes de la recarga.
+     Realiza una recarga completa  sobre un vehículo eléctrico
+     y devuelve el nivel de batería que tenía antes de la recarga
      */
     public int recargarVehiculoCompleto(String codigoVehiculo)
             throws VehiculoNoDisponibleException, RecargaNoPermitidaException {
         VehiculoElectrico ve = obtenerVehiculoElectrico(codigoVehiculo);
         Estacion estacion = repositorio.buscarEstacionDeVehiculo(ve);
-        if (estacion != null && !estacion.tienePuntosCarga()) {
+        if (estacion != null && !estacion.tieneCargador()) {
             throw new RecargaNoPermitidaException(
-                    "La estación " + estacion.getCodigo() + " no posee puntos de carga eléctrica.");
+                    "La estación " + estacion.getCodigo() + " no tiene cargador.");
         }
 
         int bateriaAntes = ve.getNivelBateria();
@@ -89,7 +64,7 @@ public class ControladorRecarga {
     }
 
     /**
-     * Simula MINUTOS_USO_SIMULADO minutos de uso para mostrar la transición a BATERIA_BAJA.
+      Simula minutos de uso para mostrar la transición a BATERIA_BAJA
      */
     public void simularDesgastePorUso(String codigoVehiculo)
             throws VehiculoNoDisponibleException, RecargaNoPermitidaException {

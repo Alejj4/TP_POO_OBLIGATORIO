@@ -63,10 +63,6 @@ public abstract class VehiculoElectrico extends Vehiculo {
         }
     }
 
-    public int getbateria() {
-        return this.nivelBateria;
-    }
-
     public void setbateria(int bateria) {
         this.nivelBateria = Math.max(0, Math.min(BATERIA_MAXIMA, bateria));
     }

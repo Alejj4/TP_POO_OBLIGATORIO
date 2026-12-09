@@ -25,10 +25,6 @@ public class MonopatinElectrico extends VehiculoElectrico {
         return 300 + (50 * 120) + (50 * 1.5 * minutosExcedentes);
     }
 
-    public double getVelocidadMaxima() {
-        return velocidadMaxima;
-    }
-
     @Override
     public String getTipoNombre() {
         return "Monopatín Eléctrico";

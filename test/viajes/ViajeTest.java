@@ -46,10 +46,10 @@ public class ViajeTest {
         viaje.setFechaHoraInicio(LocalDateTime.now().minusMinutes(20));
         viaje.finalizar(estacionDestino);
 
-        if (bicicletaElectrica.getbateria() == 90 && bicicletaElectrica.getEstado() == Estado.DISPONIBLE) {
-            System.out.println("Finalizar viaje en bici electrica descuenta bateria correctamente (Bateria: " + bicicletaElectrica.getbateria() + ")");
+        if (bicicletaElectrica.getNivelBateria() == 90 && bicicletaElectrica.getEstado() == Estado.DISPONIBLE) {
+            System.out.println("Finalizar viaje en bici electrica descuenta bateria correctamente (Bateria: " + bicicletaElectrica.getNivelBateria() + ")");
         } else {
-            System.out.println("Finalizar viaje en bici electrica no dio el resultado esperado. Bateria: " + bicicletaElectrica.getbateria());
+            System.out.println("Finalizar viaje en bici electrica no dio el resultado esperado. Bateria: " + bicicletaElectrica.getNivelBateria());
         }
     }
 
@@ -65,7 +65,7 @@ public class ViajeTest {
         viaje.setFechaHoraInicio(LocalDateTime.now().minusMinutes(20));
         viaje.finalizar(estacionDestino);
 
-        if (monopatinElectrico.getbateria() == 10 && monopatinElectrico.getEstado() == Estado.BATERIA_BAJA) {
+        if (monopatinElectrico.getNivelBateria() == 10 && monopatinElectrico.getEstado() == Estado.BATERIA_BAJA) {
             System.out.println("Finalizar viaje con menos de 15% pasa a bateria baja correctamente (Estado: " + monopatinElectrico.getEstado() + ")");
         } else {
             System.out.println("Finalizar viaje con bateria baja no cambio el estado. Estado: " + monopatinElectrico.getEstado());

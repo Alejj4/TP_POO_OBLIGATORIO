@@ -1,3 +1,4 @@
 E01;Av. Corrientes 1200;-34.6037,-58.3816;10
 E02;Plaza Italia;-34.5813,-58.4206;8
 E03;Parque Centenario;-34.6066,-58.4357;6
+E04;Plaza de Mayo;-34.6083,-58.3712;6;false
